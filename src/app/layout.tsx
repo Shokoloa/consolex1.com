@@ -6,6 +6,7 @@ import Interactions from '../components/Interactions';
 import JsonLd from '../components/JsonLd';
 import Loader from '../components/Loader';
 import SixSeven from '../components/SixSeven';
+import Snowfall from '../components/Snowfall';
 import TrafficTradeBanner from '../components/TrafficTradeBanner';
 
 export const viewport = {
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <BackToTop />
         <ConsentBanner />
         <SixSeven />
+        <Snowfall />
       </body>
     </html>
   );

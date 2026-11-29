@@ -36,8 +36,7 @@ const labels = {
     alternateShort: 'EN',
     alternateLang: 'en',
     menu: 'Menu',
-    nav: 'Navigation principale',
-    alert: 'Vous cherchiez le profil de consolex1 et non pas l’hébergeur ?',
+    nav: 'Navigation principale'
   },
   en: {
     brand: 'consolex1',
@@ -59,8 +58,7 @@ const labels = {
     alternateShort: 'FR',
     alternateLang: 'fr',
     menu: 'Menu',
-    nav: 'Main navigation',
-    alert: 'Looking for the consolex1 profile instead of hosting?',
+    nav: 'Main navigation'
   },
 };
 
@@ -152,16 +150,6 @@ export default function Header({ locale }: HeaderProps) {
 
   return (
     <>
-      <p className="m-0 py-2 text-center text-[.78rem] leading-[1.4] text-mute sm:text-[.8rem]">
-        {text.alert}{' '}
-        <a
-          className="text-soft underline decoration-line-strong underline-offset-[3px] transition-colors hover:text-ink hover:decoration-accent"
-          href="https://me.consolex1.com"
-        >
-          me.consolex1.com
-        </a>
-      </p>
-
       <StatusBanner locale={locale} />
 
       <header

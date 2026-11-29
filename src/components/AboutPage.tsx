@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Locale } from '@/lib/hosting-pages';
+import FoundersNote from './FoundersNote';
 
 const content = {
   en: {
@@ -140,6 +141,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
             <span className="mb-4 inline-flex items-center gap-2 font-mono text-[.72rem] font-medium uppercase tracking-[.08em] text-mute before:size-[.4rem] before:bg-accent">{isEnglish ? 'Independent project • France' : 'Projet indépendant • France'}</span>
             <h1>{text.title}</h1>
             <p className="mt-4 mb-0 max-w-160 text-base leading-[1.7] text-soft sm:text-[1.05rem]">{text.intro}</p>
+            <FoundersNote locale={locale} showTeamLink />
           </div>
         </section>
         {text.sections.map((section) => (
