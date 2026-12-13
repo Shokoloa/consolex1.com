@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 // GET → { guildId, roleId, roleName, count, members: [{ id, username, displayName, avatar, bot, joinedAt }] }
 // Le site est en HTTPS : l'API doit l'être aussi (sinon le navigateur bloque l'appel, « mixed content »)
 // et autoriser le CORS pour https://consolex1.com (et http://localhost:3000 en développement).
-export const STAFF_URL = 'http://node-1.consolex1.com:3004/api/staff';
+export const STAFF_URL = 'https://pterobot.consolex1.com/api/staff';
 export type StaffMember = { id: string; username: string; displayName: string; avatar: string | null };
 
 // Les pseudos Discord portent un suffixe de série (« Pseudo | 17 🔥 ») qu'on n'affiche pas.
