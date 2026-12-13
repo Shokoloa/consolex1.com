@@ -44,7 +44,10 @@ export default function EnHebergementNodejsPage() {
         <div className="mb-8 max-w-176 sm:mb-10 [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem]" data-reveal="header">
           <h2>Node.js versions and compatibility</h2>
           <p>
-            The Node.js Universal Egg published by consolex1 provides Node.js 14, 16, 18, 20, 22, 24 and 26. Older generations remain available for existing projects and dependencies; choose a recent compatible version for a new project. Members can change the version by selecting its Docker image in the Startup tab of the Pterodactyl panel.
+            The "Egg Node.js Universal" published by consolex1 offers Node.js versions 14, 16, 18, 20, 22, 24, 26, and 27. Older generations are retained to support existing projects and their dependencies; for new projects, please select a recent, compatible version. Users can switch versions by selecting the corresponding image under the "Startup" tab in the Pterodactyl panel.
+          </p>
+          <p>
+            ⚠️ Caution: Node.js 27 is currently in an ALPHA version. It is not recommended for use in production and should be reserved for testing purposes.
           </p>
         </div>
       </section>

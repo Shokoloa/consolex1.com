@@ -5,6 +5,7 @@ import Section from '@/components/Section';
 import PlanCard from '@/components/PlanCard';
 import PlanAdvisor from '@/components/PlanAdvisor';
 import Stats from '@/components/Stats';
+import PlansGrid from '@/components/PlansGrid';
 import TrustReviews from '@/components/TrustReviews';
 import FaqJsonLd from '@/components/FaqJsonLd';
 
@@ -241,6 +242,7 @@ export default function Home() {
           <h2>Nos offres</h2>
           <p>Découvrez les ressources de l’offre gratuite. Les offres payantes sont affichées en vue de leur disponibilité future. Elles ne sont actuellement pas disponibles à l’achat.</p>
         </div>
+        <PlansGrid plans={plans} locale="fr" />
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-3 sm:gap-4">
           {plans.map((plan) => (
             <PlanCard key={plan.title} {...plan} locale="fr" />

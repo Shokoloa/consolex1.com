@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { withSocial } from '@/lib/social';
 import PlanAdvisor from '@/components/PlanAdvisor';
-import PlanCard from '@/components/PlanCard';
+import PlansGrid from '@/components/PlansGrid';
 
 const plans = [
   {
@@ -82,11 +82,7 @@ export default function TarifPage() {
           <h1>Nos tarifs</h1>
           <p>Options simples et transparentes pour tester, développer et mettre en production. Les offres payantes sont affichées en vue de leur disponibilité future et ne sont actuellement pas disponibles à l’achat.</p>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-3 sm:gap-4">
-          {plans.map((plan) => (
-            <PlanCard key={plan.title} {...plan} locale="fr" />
-          ))}
-        </div>
+        <PlansGrid plans={plans} locale="fr" />
       </section>
 
       <PlanAdvisor locale="fr" />

@@ -5,7 +5,7 @@ import GuidesIndex from '@/components/GuidesIndex';
 export const metadata: Metadata = withSocial('/guides', {
   title: 'Guides d’hébergement Discord, Node.js et Python',
   description:
-    'Guides pratiques pour héberger gratuitement un bot Discord, déployer Node.js, Python, discord.js et discord.py.',
+    'Guides pratiques pour héberger et dépanner un bot Discord, résoudre les erreurs Node.js et Python et déployer vos projets.',
   alternates: {
     canonical: 'https://consolex1.com/guides',
     languages: {

@@ -5,7 +5,7 @@ import GuidesIndex from '@/components/GuidesIndex';
 export const metadata: Metadata = withSocial('/en/guides', {
   title: 'Free Hosting Guides for Discord, Node.js and Python',
   description:
-    'Practical guides to free Discord bot hosting, Node.js deployment, Python bots, discord.js and discord.py.',
+    'Practical guides to host and troubleshoot Discord bots, fix Node.js and Python errors, and deploy your projects.',
   alternates: {
     canonical: 'https://consolex1.com/en/guides',
     languages: {

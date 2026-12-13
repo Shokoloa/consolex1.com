@@ -24,6 +24,7 @@ const labels = {
     about: 'À propos',
     plans: 'Plans',
     stats: "Statistiques",
+    compare: 'Comparateur',
     discord: 'Discord',
     heroButtonPrimary: 'Rejoindre Discord',
     heroButtonSecondary: 'Découvrir nos offres',
@@ -36,8 +37,7 @@ const labels = {
     alternateShort: 'EN',
     alternateLang: 'en',
     menu: 'Menu',
-    nav: 'Navigation principale',
-    alert: 'Vous cherchiez le profil de consolex1 et non pas l’hébergeur ?',
+    nav: 'Navigation principale'
   },
   en: {
     brand: 'consolex1',
@@ -47,6 +47,7 @@ const labels = {
     about: 'About',
     plans: 'Plans',
     stats: "Statistics",
+    compare: 'Compare',
     discord: 'Discord',
     heroButtonPrimary: 'Join Discord',
     heroButtonSecondary: 'View plans',
@@ -59,12 +60,11 @@ const labels = {
     alternateShort: 'FR',
     alternateLang: 'fr',
     menu: 'Menu',
-    nav: 'Main navigation',
-    alert: 'Looking for the consolex1 profile instead of hosting?',
+    nav: 'Main navigation'
   },
 };
 
-const routeMap: Record<Locale, { pricing: string; faq: string; guides: string; about: string; home: string, stats: string }> = {
+const routeMap: Record<Locale, { pricing: string; faq: string; guides: string; about: string; home: string; stats: string; compare: string }> = {
   fr: {
     pricing: '/tarif',
     faq: '/faq',
@@ -72,6 +72,7 @@ const routeMap: Record<Locale, { pricing: string; faq: string; guides: string; a
     about: '/a-propos',
     home: '/',
     stats: '/stats',
+    compare: '/comparateur-hebergeurs',
   },
   en: {
     pricing: '/en/pricing',
@@ -80,6 +81,7 @@ const routeMap: Record<Locale, { pricing: string; faq: string; guides: string; a
     about: '/en/about',
     home: '/en',
     stats: '/en/stats',
+    compare: '/en/hosting-comparison',
   },
 };
 
@@ -148,20 +150,11 @@ export default function Header({ locale }: HeaderProps) {
     { href: routes.guides, label: text.guides },
     { href: routes.about, label: text.about },
     { href: routes.stats, label: text.stats },
+    { href: routes.compare, label: text.compare },
   ];
 
   return (
     <>
-      <p className="m-0 py-2 text-center text-[.78rem] leading-[1.4] text-mute sm:text-[.8rem]">
-        {text.alert}{' '}
-        <a
-          className="text-soft underline decoration-line-strong underline-offset-[3px] transition-colors hover:text-ink hover:decoration-accent"
-          href="https://me.consolex1.com"
-        >
-          me.consolex1.com
-        </a>
-      </p>
-
       <StatusBanner locale={locale} />
 
       <header
@@ -216,14 +209,8 @@ export default function Header({ locale }: HeaderProps) {
               aria-label={text.menu}
               onClick={() => setOpenFor(open ? null : pathname)}
             >
-              <span
-                className={`absolute inset-x-3 h-0.5 rounded-sm bg-ink transition-[top,rotate] duration-200 ${open ? 'top-5.25 rotate-45' : 'top-4'
-                  }`}
-              />
-              <span
-                className={`absolute inset-x-3 h-0.5 rounded-sm bg-ink transition-[top,rotate] duration-200 ${open ? 'top-5.25 -rotate-45' : 'top-6.5'
-                  }`}
-              />
+              <span className={`absolute inset-x-3 h-0.5 rounded-sm bg-ink transition-[top,rotate] duration-200 ${open ? 'top-5.25 rotate-45' : 'top-4'}`} />
+              <span className={`absolute inset-x-3 h-0.5 rounded-sm bg-ink transition-[top,rotate] duration-200 ${open ? 'top-5.25 -rotate-45' : 'top-6.5'}`} />
             </button>
           </div>
         </div>

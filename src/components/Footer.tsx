@@ -33,6 +33,12 @@ const footerLinks = {
     trustpilotLabel: 'Trustpilot',
     githubLabel: 'GitHub',
     cookiesLabel: 'Gérer mes cookies',
+    compare: '/comparatif',
+    compareLabel: 'Comparatif des offres',
+    profileUrl: 'https://me.consolex1.com',
+    profileLabel: 'Profil personnel',
+    team: '/equipe',
+    teamLabel: 'Équipe',
   },
   en: {
     text: '© 2026 consolex1. French hosting for bots, apps and websites.',
@@ -57,6 +63,12 @@ const footerLinks = {
     trustpilotLabel: 'Trustpilot',
     githubLabel: 'GitHub',
     cookiesLabel: 'Manage cookies',
+    compare: '/en/compare',
+    compareLabel: 'Compare plans',
+    profileUrl: 'https://me.consolex1.com',
+    profileLabel: 'Personal profile',
+    team: '/en/team',
+    teamLabel: 'Team',
   },
 };
 
@@ -114,8 +126,17 @@ export default function Footer({ locale }: FooterProps) {
           <a className={linkClass} href={links.trustpilotUrl} target="_blank" rel="noopener noreferrer">
             {links.trustpilotLabel}
           </a>
+          <Link className={linkClass} href={links.compare} locale={locale}>
+            {links.compareLabel}
+          </Link>
+          <Link className={linkClass} href={links.team} locale={locale}>
+            {links.teamLabel}
+          </Link>
           <a className={linkClass} href={links.githubUrl} target="_blank" rel="noopener noreferrer">
             {links.githubLabel}
+          </a>
+          <a className={linkClass} href={links.profileUrl}>
+            {links.profileLabel}
           </a>
           <CookieSettingsButton label={links.cookiesLabel} className={`${linkClass} cursor-pointer border-0 bg-transparent p-0 text-left font-[inherit] text-inherit`} />
         </nav>

@@ -12,14 +12,47 @@ export type PlanInfo = {
     ramMb: number;
     storageMb: number;
     databases: number;
+    cents: number;
+    swapMb: number;
+    io: number;
 };
 
 export const PLANS: PlanInfo[] = [
-    { key: 'free', name: 'Free', price: { fr: '0 €/mois', en: '€0/month' }, available: true, accent: 'green', cpu: 40, ramMb: 256, storageMb: 512, databases: 0 },
-    { key: 'basic', name: 'Basic', price: { fr: '1,49 €/mois', en: '€1.49/month' }, available: false, accent: 'blue', cpu: 60, ramMb: 512, storageMb: 1024, databases: 1 },
-    { key: 'pro', name: 'Pro', price: { fr: '2,49 €/mois', en: '€2.49/month' }, available: false, accent: 'yellow', cpu: 80, ramMb: 1024, storageMb: 2048, databases: 2 },
-    { key: 'premium', name: 'Premium', price: { fr: '3,49 €/mois', en: '€3.49/month' }, available: false, accent: 'orange', cpu: 100, ramMb: 1536, storageMb: 3072, databases: 3 },
+    { key: 'free', name: 'Free', price: { fr: '0 €/mois', en: '€0/month' }, available: true, accent: 'green', cpu: 40, ramMb: 256, storageMb: 512, databases: 0, cents: 0, swapMb: 128, io: 150 },
+    { key: 'basic', name: 'Basic', price: { fr: '1,49 €/mois', en: '€1.49/month' }, available: false, accent: 'blue', cpu: 60, ramMb: 512, storageMb: 1024, databases: 1, cents: 149, swapMb: 256, io: 250 },
+    { key: 'pro', name: 'Pro', price: { fr: '2,49 €/mois', en: '€2.49/month' }, available: false, accent: 'yellow', cpu: 80, ramMb: 1024, storageMb: 2048, databases: 2, cents: 249, swapMb: 512, io: 400 },
+    { key: 'premium', name: 'Premium', price: { fr: '3,49 €/mois', en: '€3.49/month' }, available: false, accent: 'orange', cpu: 100, ramMb: 1536, storageMb: 3072, databases: 3, cents: 349, swapMb: 512, io: 500 },
 ];
+
+// Engagement : -5 % sur 6 mois, -12 % sur 12 mois (offres payantes uniquement)
+export type Period = 'month' | 'six' | 'year';
+
+export const PERIODS: Record<Period, { months: number; discount: number }> = {
+    month: { months: 1, discount: 0 },
+    six: { months: 6, discount: 5 },
+    year: { months: 12, discount: 12 },
+};
+
+// Total facturé et équivalent mensuel (en centimes) pour une durée d'engagement
+export function priceFor(cents: number, period: Period) {
+    const { months, discount } = PERIODS[period];
+    const total = Math.round((cents * months * (100 - discount)) / 100);
+    return { total, perMonth: Math.round(total / months), months, discount };
+}
+
+export function formatPrice(cents: number, locale: 'fr' | 'en') {
+    if (cents === 0) return '0';
+    const text = (cents / 100).toFixed(2);
+    return locale === 'fr' ? text.replace('.', ',') : text;
+}
+
+// Ligne sous le prix : « Sans engagement » ou « 8,49 € / 6 mois · −5 % »
+export function periodNote(cents: number, period: Period, locale: 'fr' | 'en') {
+    const fr = locale === 'fr';
+    if (cents === 0 || period === 'month') return fr ? 'Sans engagement' : 'No commitment';
+    const { total, months, discount } = priceFor(cents, period);
+    return `${formatPrice(total, locale)} € / ${months} ${fr ? 'mois' : 'months'} · −${discount}${fr ? ' %' : '%'}`;
+}
 
 export function formatSize(mb: number, locale: 'fr' | 'en') {
     if (mb < 1024) return `${mb} ${locale === 'fr' ? 'Mo' : 'MB'}`;

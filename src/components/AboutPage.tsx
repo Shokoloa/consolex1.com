@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Locale } from '@/lib/hosting-pages';
+import FoundersNote from './FoundersNote';
 
 const content = {
   en: {
@@ -10,7 +11,7 @@ const content = {
       {
         heading: 'Why consolex1 exists',
         paragraphs: [
-          'The project grew from a simple need: having a place to learn, test ideas and run small projects without paying upfront. Its free tier is intended to make that first step accessible.',
+          'Free hosting should be a right, not a nightmare. At consolex1, we aim to make it possible for everyone to host their projects at no cost, with uptime worthy of premium services and fast, friendly, human support. Together, let’s change the world of free hosting by putting an end to recurring downtime and slow, impersonal support.',
           'The founder’s path into development began with Discord bots and grew through several software and hosting projects. That experience inspired the goal of understanding and building the infrastructure behind a hosting service, not only its user-facing panel. Read more about that personal journey at me.consolex1.com.',
         ],
       },
@@ -59,7 +60,7 @@ const content = {
       {
         heading: 'Pourquoi consolex1 existe',
         paragraphs: [
-          'Le projet est né d’un besoin simple : disposer d’un endroit pour apprendre, tester des idées et faire tourner de petits projets sans payer dès le départ. Son offre gratuite vise à rendre cette première étape accessible.',
+          'Héberger gratuitement devrait être un droit, pas un cauchemar. Chez consolex1, nous voulons permettre à chacun d’héberger ses projets sans frais, avec une disponibilité à la hauteur des services premium et un support client rapide, humain et à l’écoute. Ensemble, faisons évoluer le monde de l’hébergement gratuit en mettant fin aux indisponibilités à répétition et aux supports lents et impersonnels.',
           'Le parcours de son fondateur a commencé par la création de bots Discord, puis s’est poursuivi avec plusieurs projets logiciels et d’hébergement. Cette expérience a nourri l’envie de comprendre et de construire l’infrastructure derrière un hébergeur, au-delà de son panneau visible. Son parcours personnel est raconté sur me.consolex1.com.',
         ],
       },
@@ -146,6 +147,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
             <span className="mb-4 inline-flex items-center gap-2 font-mono text-[.72rem] font-medium uppercase tracking-[.08em] text-mute before:size-[.4rem] before:bg-accent">{isEnglish ? 'Independent project • France' : 'Projet indépendant • France'}</span>
             <h1>{text.title}</h1>
             <p className="mt-4 mb-0 max-w-160 text-base leading-[1.7] text-soft sm:text-[1.05rem]">{text.intro}</p>
+            <FoundersNote locale={locale} showTeamLink />
           </div>
         </section>
         {text.sections.map((section) => (
@@ -198,7 +200,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
           </div>
           <div className="flex flex-wrap gap-3">
             <a className="group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg border border-transparent font-semibold no-underline cursor-pointer transition-[translate,box-shadow,background-color,background-size,border-color,color] duration-200 ease-soft active:translate-x-0 active:translate-y-0 active:shadow-none min-h-11 px-5 py-2.5 text-[.95rem] bg-brand text-on-brand hover:-translate-x-px hover:-translate-y-px hover:shadow-[3px_3px_0_0_var(--c-accent)] after:content-['→'] after:-ml-2 after:w-0 after:overflow-hidden after:opacity-0 after:transition-[width,margin,opacity] after:duration-200 hover:after:ml-0 hover:after:w-4 hover:after:opacity-100" data-cta href="https://discord.consolex1.com">{text.communityLink}</a>
-            <a className="group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg border border-transparent font-semibold no-underline cursor-pointer transition-[translate,box-shadow,background-color,background-size,border-color,color] duration-200 ease-soft active:translate-x-0 active:translate-y-0 active:shadow-none min-h-11 px-5 py-2.5 text-[.95rem] border-line-strong bg-panel text-ink bg-[linear-gradient(var(--c-line),var(--c-line))] bg-size-[0%_100%] bg-left bg-no-repeat hover:bg-size-[100%_100%] hover:border-ink after:content-['→'] after:-ml-2 after:w-0 after:overflow-hidden after:opacity-0 after:transition-[width,margin,opacity] after:duration-200 hover:after:ml-0 hover:after:w-4 hover:after:opacity-100" data-cta href="mailto:contact@consolex1.com">{text.emailLink}</a>
+            <a className="group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg border font-semibold no-underline cursor-pointer transition-[translate,box-shadow,background-color,background-size,border-color,color] duration-200 ease-soft active:translate-x-0 active:translate-y-0 active:shadow-none min-h-11 px-5 py-2.5 text-[.95rem] border-line-strong bg-panel text-ink bg-[linear-gradient(var(--c-line),var(--c-line))] bg-size-[0%_100%] bg-left bg-no-repeat hover:bg-size-[100%_100%] hover:border-ink after:content-['→'] after:-ml-2 after:w-0 after:overflow-hidden after:opacity-0 after:transition-[width,margin,opacity] after:duration-200 hover:after:ml-0 hover:after:w-4 hover:after:opacity-100" data-cta href="mailto:contact@consolex1.com">{text.emailLink}</a>
           </div>
         </section>
       </article>

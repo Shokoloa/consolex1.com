@@ -5,6 +5,7 @@ import Section from '@/components/Section';
 import PlanCard from '@/components/PlanCard';
 import PlanAdvisor from '@/components/PlanAdvisor';
 import Stats from '@/components/Stats';
+import PlansGrid from '@/components/PlansGrid';
 import TechPills from '@/components/TechPills';
 import TrustReviews from '@/components/TrustReviews';
 import FaqJsonLd from '@/components/FaqJsonLd';
@@ -221,11 +222,7 @@ export default function EnHome() {
           <h2>Our plans</h2>
           <p>Review the free plan’s resources. Paid plans are displayed for future availability. They are currently not available for purchase.</p>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-3 sm:gap-4">
-          {plans.map((plan) => (
-            <PlanCard key={plan.title} {...plan} locale="en" />
-          ))}
-        </div>
+        <PlansGrid plans={plans} locale="en" />
       </section>
 
       <PlanAdvisor locale="en" />
