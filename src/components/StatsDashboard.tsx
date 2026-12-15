@@ -80,7 +80,7 @@ export default function StatsDashboard({ locale }: { locale: Locale }) {
                     <div key={item.key} className="border-line p-5 sm:p-7 not-first:border-t sm:not-first:border-t-0 sm:not-first:border-l">
                         <dt className={label}>{item.label}</dt>
                         <dd className="m-0">
-                            <span className={`${bigNumber} block`}>{ready && item.value !== null ? <CountUp target={item.value} start={start} format={count} /> : ready ? '—' : skeleton}</span>
+                            <span className={`${bigNumber} block`}>{ready && item.value !== null ? <CountUp target={item.value} start={start} format={count} /> : ready ? '-' : skeleton}</span>
                             <span className="mt-3 block text-[.92rem] leading-normal text-soft">{item.hint}</span>
                         </dd>
                     </div>
@@ -92,7 +92,7 @@ export default function StatsDashboard({ locale }: { locale: Locale }) {
                     <div key={item.key} className="rounded-xl border border-line bg-panel p-5 sm:p-7">
                         <dt className={label}>{item.label}</dt>
                         <dd className="m-0">
-                            <span className={`${bigNumber} block`}>{ready && item.value !== null ? <CountUp target={item.value} start={start} format={bytes} /> : ready ? '—' : skeleton}</span>
+                            <span className={`${bigNumber} block`}>{ready && item.value !== null ? <CountUp target={item.value} start={start} format={bytes} /> : ready ? '-' : skeleton}</span>
                             <span className="mt-3 block text-[.92rem] leading-normal text-soft">{item.hint}</span>
                         </dd>
                     </div>

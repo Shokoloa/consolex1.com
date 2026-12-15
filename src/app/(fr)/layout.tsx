@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'consolex1 — Hébergement français',
+    title: 'consolex1 - Hébergement français',
     description:
       'consolex1 propose un hébergement français accessible pour bots Discord, sites web, APIs et applications Python.',
     images: ['/og/home.png'],

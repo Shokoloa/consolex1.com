@@ -46,7 +46,7 @@ const useCases = [
 const notes = [
   'uv sync --frozen runs when pyproject.toml and uv.lock are both present; otherwise the Egg uses the configured requirements.txt or installs the project from pyproject.toml.',
   'The PY_PACKAGES variable adds packages. Git is installed in the image, but the Egg does not automatically clone or sync a repository.',
-  'Python images are published on GHCR and regularly refreshed to follow upstream maintenance and security changes when they can be integrated correctly — without a same-day availability promise.',
+  'Python images are published on GHCR and regularly refreshed to follow upstream maintenance and security changes when they can be integrated correctly - without a same-day availability promise.',
 ];
 
 export default function EnHebergementPythonPage() {

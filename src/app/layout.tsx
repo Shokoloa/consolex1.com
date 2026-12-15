@@ -30,7 +30,7 @@ const discordJson = `
         "components": [
           {
             "type": 10,
-            "content": "# [ConsoleX1 — Hébergement de serveurs](https://consolex1.com)\n> ConsoleX1 est un service d’hébergement proposant des solutions performantes et accessibles pour vos projets.\n> \n> **Déployez vos projets en toute simplicité** et profitez d’une infrastructure fiable pour donner vie à vos idées."
+            "content": "# [ConsoleX1 - Hébergement de serveurs](https://consolex1.com)\n> ConsoleX1 est un service d’hébergement proposant des solutions performantes et accessibles pour vos projets.\n> \n> **Déployez vos projets en toute simplicité** et profitez d’une infrastructure fiable pour donner vie à vos idées."
           }
         ],
         "accessory": {

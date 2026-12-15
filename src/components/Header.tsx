@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { getAlternatePath } from '@/lib/locale-paths';
 import HeroTerminal from './HeroTerminal';
 import Logo from './Logo';
 import StatusBanner from './StatusBanner';
@@ -120,9 +121,9 @@ function renderTitle(title: string, highlight: string) {
 export default function Header({ locale }: HeaderProps) {
   const text = labels[locale];
   const routes = routeMap[locale];
-  const alternateHref = locale === 'fr' ? '/en' : '/';
   const pathname = usePathname();
   const path = (pathname ?? '/').replace(/\/+$/, '') || '/';
+  const alternateHref = getAlternatePath(pathname, locale);
   const isHome = path === '/' || path === '/en';
   const headerRef = useRef<HTMLElement>(null);
 

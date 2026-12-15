@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'consolex1 — French hosting',
+    title: 'consolex1 - French hosting',
     description:
       'consolex1 provides affordable French hosting for Discord bots, web apps, APIs, and Python services.',
     images: ['/og/en.png'],

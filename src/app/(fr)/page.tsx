@@ -129,7 +129,7 @@ const faqs = [
   {
     question: 'Le plan Gratuit est-il vraiment sans frais ?',
     answer:
-      "Oui — le forfait Gratuit ne demande pas de carte et convient pour des essais et petits projets.",
+      "Oui - le forfait Gratuit ne demande pas de carte et convient pour des essais et petits projets.",
   },
   {
     question: 'Pourquoi faire un plan gratuit ?',
@@ -221,7 +221,7 @@ export default function Home() {
       <FaqJsonLd faqs={faqs} />
       <section className="my-[clamp(3rem,7vw,5rem)] mt-8! sm:mt-10! [.hero~main_&]:mt-2! **:data-[reveal=header]:animate-rise [.hero~main_&_h1]:text-[clamp(1.35rem,2.4vw,1.85rem)] [.hero~main_&_h1]:max-w-[34ch]" data-intro>
         <div className="mb-8 max-w-176 sm:mb-10 [&_h1]:text-[clamp(1.9rem,5.2vw,3.1rem)] [&_h1]:leading-[1.08] [&_h1]:tracking-[-.03em] [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem] **:data-cta:mt-2" data-reveal="header">
-          <span className="mb-4 inline-flex items-center gap-2 font-mono text-[.72rem] font-medium uppercase tracking-[.08em] text-mute before:size-[.4rem] before:bg-accent">Paris — Equinix PA5</span>
+          <span className="mb-4 inline-flex items-center gap-2 font-mono text-[.72rem] font-medium uppercase tracking-[.08em] text-mute before:size-[.4rem] before:bg-accent">Paris - Equinix PA5</span>
           <h1>Hébergement gratuit en France pour Node.js, Python et bots Discord.</h1>
           <p className="mt-4 mb-0 max-w-160 text-base leading-[1.7] text-soft sm:text-[1.05rem]">
             consolex1 est un hébergeur français gratuit pour Node.js, Python, bots Discord et petites applications web. Son offre à 0 € ne demande pas de carte bancaire et comprend 256 Mo de RAM et 512 Mo de stockage ; les services tournent sur des serveurs à Paris chez Equinix PA5 et se gèrent avec le panel Pterodactyl.
@@ -243,11 +243,6 @@ export default function Home() {
           <p>Découvrez les ressources de l’offre gratuite. Les offres payantes sont affichées en vue de leur disponibilité future. Elles ne sont actuellement pas disponibles à l’achat.</p>
         </div>
         <PlansGrid plans={plans} locale="fr" />
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-3 sm:gap-4">
-          {plans.map((plan) => (
-            <PlanCard key={plan.title} {...plan} locale="fr" />
-          ))}
-        </div>
       </section>
 
       <PlanAdvisor locale="fr" />
