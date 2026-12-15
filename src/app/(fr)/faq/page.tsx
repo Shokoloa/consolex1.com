@@ -25,7 +25,7 @@ export const metadata: Metadata = withSocial('/faq', {
 const faqs = [
   {
     question: 'Le service Gratuit demande-t-il une carte bancaire ?',
-    answer: 'Non — le forfait Gratuit ne requiert aucune information de paiement pour démarrer.',
+    answer: 'Non - le forfait Gratuit ne requiert aucune information de paiement pour démarrer.',
   },
   {
     question: 'Quelles technologies sont prises en charge ?',

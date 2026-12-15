@@ -44,7 +44,8 @@ export default function Interactions() {
 
     const onClick = (e: MouseEvent) => {
       const control = (e.target as Element | null)?.closest?.('[data-faq] > h3 > button, [data-faq] > h3[role="button"]');
-      if (control?.parentElement?.parentElement) toggleFaq(control.parentElement.parentElement);
+      const card = control?.closest<HTMLElement>('[data-faq]');
+      if (card) toggleFaq(card);
     };
 
     const onKey = (e: KeyboardEvent) => {

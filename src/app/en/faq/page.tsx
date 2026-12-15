@@ -25,7 +25,7 @@ export const metadata: Metadata = withSocial('/en/faq', {
 const faqs = [
   {
     question: 'Does the Free Plan require payment details?',
-    answer: 'No — the Free plan starts without payment and is designed for testing and small experiments.',
+    answer: 'No - the Free plan starts without payment and is designed for testing and small experiments.',
   },
   {
     question: 'Which technologies are supported?',

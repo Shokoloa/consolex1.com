@@ -48,7 +48,7 @@ const useCases = [
 const notes = [
   'uv sync --frozen est utilisé lorsque pyproject.toml et uv.lock sont présents ; sinon l’Egg utilise le fichier requirements.txt configuré ou installe le projet depuis pyproject.toml.',
   'La variable PY_PACKAGES permet d’ajouter des packages. Git est installé dans l’image, mais l’Egg ne clone ni ne synchronise automatiquement un dépôt.',
-  'Les images Python sont publiées sur GHCR et régulièrement actualisées pour suivre les évolutions upstream de maintenance et de sécurité, lorsqu’elles peuvent être intégrées correctement — sans promesse de disponibilité le jour même.',
+  'Les images Python sont publiées sur GHCR et régulièrement actualisées pour suivre les évolutions upstream de maintenance et de sécurité, lorsqu’elles peuvent être intégrées correctement - sans promesse de disponibilité le jour même.',
 ];
 
 export default function HebergementPythonPage() {

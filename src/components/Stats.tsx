@@ -35,7 +35,7 @@ function Figure({ target, start, loading }: { target: number | null; start: bool
   if (loading) {
     return <span className="inline-block h-[.8em] w-[3ch] animate-skeleton rounded bg-line align-middle" aria-hidden="true" />;
   }
-  if (target === null) return <span aria-label="indisponible">—</span>;
+  if (target === null) return <span aria-label="indisponible">-</span>;
   return <span>{value.toLocaleString('fr-FR')}</span>;
 }
 
