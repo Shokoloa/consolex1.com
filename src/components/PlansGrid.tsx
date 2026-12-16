@@ -36,6 +36,8 @@ export default function PlansGrid({ plans, locale }: PlansGridProps) {
                             {...plan}
                             locale={locale}
                             price={`${formatPrice(perMonth, locale)} €/${fr ? 'mois' : 'month'}`}
+                            showOriginalPrice={period === 'year'}
+                            originalPrice={`${formatPrice(info.cents, locale)} €`}
                             note={periodNote(info.cents, period, locale)}
                         />
                     );

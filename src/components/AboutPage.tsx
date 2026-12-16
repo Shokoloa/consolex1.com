@@ -42,6 +42,13 @@ const content = {
         ],
       },
     ],
+    factsTitle: 'At a glance',
+    facts: [
+      { label: 'Datacenter', value: 'Paris · Equinix PA5' },
+      { label: 'Free plan', value: '256 MB RAM · 512 MB' },
+      { label: 'Panel', value: 'Pterodactyl · SFTP' },
+      { label: 'Credit card', value: 'Not required' },
+    ],
     profileLink: 'Read the founder’s personal profile',
     legalLink: 'Read the legal notice',
     guidesLink: 'Explore the hosting guides',
@@ -91,6 +98,13 @@ const content = {
         ],
       },
     ],
+    factsTitle: 'En un coup d’œil',
+    facts: [
+      { label: 'Datacenter', value: 'Paris · Equinix PA5' },
+      { label: 'Offre gratuite', value: '256 Mo de RAM · 512 Mo' },
+      { label: 'Panel', value: 'Pterodactyl · SFTP' },
+      { label: 'Carte bancaire', value: 'Non requise' },
+    ],
     profileLink: 'Lire le profil personnel du fondateur',
     legalLink: 'Lire les mentions légales',
     guidesLink: 'Consulter les guides d’hébergement',
@@ -105,6 +119,8 @@ const content = {
   title: string;
   intro: string;
   sections: { heading: string; paragraphs: string[] }[];
+  factsTitle: string;
+  facts: { label: string; value: string }[];
   profileLink: string;
   legalLink: string;
   guidesLink: string;
@@ -143,18 +159,34 @@ export default function AboutPage({ locale }: { locale: Locale }) {
       />
       <article>
         <section className="my-[clamp(3rem,7vw,5rem)] mt-8! sm:mt-10! [.hero~main_&]:mt-2! **:data-[reveal=header]:animate-rise [.hero~main_&_h1]:text-[clamp(1.35rem,2.4vw,1.85rem)] [.hero~main_&_h1]:max-w-[34ch]" data-intro>
-          <div className="mb-8 max-w-176 sm:mb-10 [&_h1]:text-[clamp(1.9rem,5.2vw,3.1rem)] [&_h1]:leading-[1.08] [&_h1]:tracking-[-.03em] [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem] **:data-cta:mt-2" data-reveal="header">
-            <span className="mb-4 inline-flex items-center gap-2 font-mono text-[.72rem] font-medium uppercase tracking-[.08em] text-mute before:size-[.4rem] before:bg-accent">{isEnglish ? 'Independent project • France' : 'Projet indépendant • France'}</span>
-            <h1>{text.title}</h1>
-            <p className="mt-4 mb-0 max-w-160 text-base leading-[1.7] text-soft sm:text-[1.05rem]">{text.intro}</p>
-            <FoundersNote locale={locale} showTeamLink />
+          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-14">
+            <div className="max-w-176 sm:mb-10 [&_h1]:text-[clamp(1.9rem,5.2vw,3.1rem)] [&_h1]:leading-[1.08] [&_h1]:tracking-[-.03em] [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem] **:data-cta:mt-2" data-reveal="header">
+              <span className="mb-4 inline-flex items-center gap-2 font-mono text-[.72rem] font-medium uppercase tracking-[.08em] text-mute before:size-[.4rem] before:bg-accent">{isEnglish ? 'Independent project • France' : 'Projet indépendant • France'}</span>
+              <h1>{text.title}</h1>
+              <p className="mt-4 mb-0 max-w-160 text-base leading-[1.7] text-soft sm:text-[1.05rem]">{text.intro}</p>
+              <FoundersNote locale={locale} showTeamLink />
+            </div>
+            <aside className="rounded-xl border border-line bg-panel p-5 shadow-[6px_6px_0_0_rgba(255,143,46,.14)] sm:p-6" data-reveal>
+              <h2 className="m-0 font-mono text-[.72rem] font-medium tracking-[.08em] text-mute uppercase">{text.factsTitle}</h2>
+              <dl className="m-0 mt-3 grid divide-y divide-line">
+                {text.facts.map((fact) => (
+                  <div className="flex items-baseline justify-between gap-4 py-3 first:pt-0 last:pb-0" key={fact.label}>
+                    <dt className="text-[.9rem] text-mute">{fact.label}</dt>
+                    <dd className="m-0 text-right text-[.95rem] font-semibold text-ink">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
           </div>
         </section>
-        {text.sections.map((section) => (
-          <section className="my-[clamp(3rem,7vw,5rem)]" key={section.heading}>
-            <div className="mb-8 max-w-176 sm:mb-10 [&_h1]:text-[clamp(1.9rem,5.2vw,3.1rem)] [&_h1]:leading-[1.08] [&_h1]:tracking-[-.03em] [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem] **:data-cta:mt-2" data-reveal="header">
-              <h2>{section.heading}</h2>
-              {section.paragraphs.map((paragraph) => <p className="mt-4 mb-0 max-w-160 text-base leading-[1.7] text-soft sm:text-[1.05rem]" key={paragraph}>{paragraph}</p>)}
+        {text.sections.map((section, index) => (
+          <section className="my-[clamp(2.5rem,6vw,4rem)] grid gap-4 border-t border-line pt-8 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:gap-14" key={section.heading}>
+            <div className="lg:sticky lg:top-24 lg:self-start" data-reveal="header">
+              <span className="font-mono text-[.72rem] font-medium tracking-[.08em] text-accent">{String(index + 1).padStart(2, '0')}</span>
+              <h2 className="mt-2 text-[clamp(1.3rem,2.4vw,1.7rem)]">{section.heading}</h2>
+            </div>
+            <div className="grid max-w-2xl gap-4" data-reveal>
+              {section.paragraphs.map((paragraph) => <p className="m-0 text-base leading-[1.7] text-soft sm:text-[1.05rem]" key={paragraph}>{paragraph}</p>)}
             </div>
           </section>
         ))}

@@ -51,7 +51,7 @@ export function periodNote(cents: number, period: Period, locale: 'fr' | 'en') {
     const fr = locale === 'fr';
     if (cents === 0 || period === 'month') return fr ? 'Sans engagement' : 'No commitment';
     const { total, months, discount } = priceFor(cents, period);
-    return `${formatPrice(total, locale)} € / ${months} ${fr ? 'mois' : 'months'} · −${discount}${fr ? ' %' : '%'}`;
+    return `${formatPrice(total, locale)} € / ${months} ${fr ? 'mois' : 'months'} | −${discount}${fr ? ' %' : '%'}`;
 }
 
 export function formatSize(mb: number, locale: 'fr' | 'en') {
