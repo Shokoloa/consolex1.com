@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export type PlanCardProps = {
   title: string;
   price: string;
@@ -160,7 +162,7 @@ export default function PlanCard({ title, price, originalPrice, showOriginalPric
         </ul>
       </div>
 
-      <div className="self-end pt-6">
+      <div className="grid gap-2 self-end pt-6">
         <a
           className={
             isFreePlan
@@ -171,6 +173,13 @@ export default function PlanCard({ title, price, originalPrice, showOriginalPric
         >
           {isFreePlan ? 'Discord' : fr ? 'Indisponible pour le moment' : 'Not available yet'}
         </a>
+        <Link
+          href={fr ? '/comparatif' : '/en/compare'}
+          className="group/cmp inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-line-strong px-3 py-2 text-center text-[.85rem] font-medium text-soft no-underline transition-colors duration-200 hover:border-ink hover:text-ink"
+        >
+          {fr ? 'Comparer les offres' : 'Compare plans'}
+          <span aria-hidden="true" className="transition-transform duration-200 group-hover/cmp:translate-x-0.5">→</span>
+        </Link>
       </div>
     </article>
   );

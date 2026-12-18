@@ -87,8 +87,7 @@ const routeMap: Record<Locale, { pricing: string; faq: string; guides: string; a
 };
 
 // Trait ondulé (masque SVG) rempli par un dégradé qui défile en continu
-const SQUIGGLE =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8.5C38 3 82 11 121 5.5S178 3.5 197 7' fill='none' stroke='black' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E\")";
+const SQUIGGLE = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8.5C38 3 82 11 121 5.5S178 3.5 197 7' fill='none' stroke='black' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E\")";
 const UNDERLINE_MASK = {
   WebkitMaskImage: SQUIGGLE,
   maskImage: SQUIGGLE,
@@ -147,9 +146,9 @@ export default function Header({ locale }: HeaderProps) {
 
   const links = [
     { href: routes.pricing, label: text.tariffs },
-    { href: routes.faq, label: text.faq },
     { href: routes.guides, label: text.guides },
     { href: routes.about, label: text.about },
+    { href: routes.faq, label: text.faq },
     { href: routes.stats, label: text.stats },
     { href: routes.compare, label: text.compare },
   ];
