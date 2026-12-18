@@ -48,15 +48,12 @@ export default function Stats({ locale }: { locale: 'fr' | 'en' }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.25 },
-    );
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true);
+        io.disconnect();
+      }
+    }, { threshold: 0.25 });
     io.observe(el);
     return () => io.disconnect();
   }, []);

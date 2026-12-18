@@ -31,7 +31,7 @@ export default function BillingToggle({ value, onChange, locale }: BillingToggle
                     >
                         {t[p]}
                         {discount > 0 && (
-                            <span className={`rounded px-1.5 py-0.5 font-mono text-[.7rem] ${active ? 'bg-on-brand/15' : 'bg-line text-ink'}`}>
+                            <span className={`rounded px-1.5 py-0.5 font-mono text-[.7rem] ${active ? 'bg-on-brand/15' : 'bg-line text-brand'}`}>
                                 −{discount}{locale === 'fr' ? ' %' : '%'}
                             </span>
                         )}

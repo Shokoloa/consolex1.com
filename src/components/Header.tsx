@@ -87,8 +87,7 @@ const routeMap: Record<Locale, { pricing: string; faq: string; guides: string; a
 };
 
 // Trait ondulé (masque SVG) rempli par un dégradé qui défile en continu
-const SQUIGGLE =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8.5C38 3 82 11 121 5.5S178 3.5 197 7' fill='none' stroke='black' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E\")";
+const SQUIGGLE = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8.5C38 3 82 11 121 5.5S178 3.5 197 7' fill='none' stroke='black' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E\")";
 const UNDERLINE_MASK = {
   WebkitMaskImage: SQUIGGLE,
   maskImage: SQUIGGLE,
@@ -147,9 +146,9 @@ export default function Header({ locale }: HeaderProps) {
 
   const links = [
     { href: routes.pricing, label: text.tariffs },
-    { href: routes.faq, label: text.faq },
     { href: routes.guides, label: text.guides },
     { href: routes.about, label: text.about },
+    { href: routes.faq, label: text.faq },
     { href: routes.stats, label: text.stats },
     { href: routes.compare, label: text.compare },
   ];
@@ -236,7 +235,7 @@ export default function Header({ locale }: HeaderProps) {
               <a className="group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg border border-transparent font-semibold no-underline cursor-pointer transition-[translate,box-shadow,background-color,background-size,border-color,color] duration-200 ease-soft active:translate-x-0 active:translate-y-0 active:shadow-none min-h-11 px-5 py-2.5 text-[.95rem] bg-brand text-on-brand hover:-translate-x-px hover:-translate-y-px hover:shadow-[3px_3px_0_0_var(--c-accent)] after:content-['→'] after:-ml-2 after:w-0 after:overflow-hidden after:opacity-0 after:transition-[width,margin,opacity] after:duration-200 hover:after:ml-0 hover:after:w-4 hover:after:opacity-100 w-full sm:w-auto" href="https://discord.consolex1.com">
                 {text.heroButtonPrimary}
               </a>
-              <a className="group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg border border-transparent font-semibold no-underline cursor-pointer transition-[translate,box-shadow,background-color,background-size,border-color,color] duration-200 ease-soft active:translate-x-0 active:translate-y-0 active:shadow-none min-h-11 px-5 py-2.5 text-[.95rem] border-line-strong bg-panel text-ink bg-[linear-gradient(var(--c-line),var(--c-line))] bg-size-[0%_100%] bg-left bg-no-repeat hover:bg-size-[100%_100%] hover:border-ink after:content-['→'] after:-ml-2 after:w-0 after:overflow-hidden after:opacity-0 after:transition-[width,margin,opacity] after:duration-200 hover:after:ml-0 hover:after:w-4 hover:after:opacity-100 w-full sm:w-auto" href={`${routes.home}#plans`}>
+              <a className="group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg border font-semibold no-underline cursor-pointer transition-[translate,box-shadow,background-color,background-size,border-color,color] duration-200 ease-soft active:translate-x-0 active:translate-y-0 active:shadow-none min-h-11 px-5 py-2.5 text-[.95rem] border-line-strong bg-panel text-ink bg-[linear-gradient(var(--c-line),var(--c-line))] bg-size-[0%_100%] bg-left bg-no-repeat hover:bg-size-[100%_100%] hover:border-ink after:content-['→'] after:-ml-2 after:w-0 after:overflow-hidden after:opacity-0 after:transition-[width,margin,opacity] after:duration-200 hover:after:ml-0 hover:after:w-4 hover:after:opacity-100 w-full sm:w-auto" href={`${routes.home}#plans`}>
                 {text.heroButtonSecondary}
               </a>
             </div>

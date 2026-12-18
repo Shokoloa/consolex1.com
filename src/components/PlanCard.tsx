@@ -1,6 +1,10 @@
+import Link from 'next/link';
+
 export type PlanCardProps = {
   title: string;
   price: string;
+  showOriginalPrice?: boolean;
+  originalPrice?: string;
   description: string;
   features: string[];
   accent: 'green' | 'blue' | 'yellow' | 'orange';
@@ -83,7 +87,7 @@ function meter(feature: string): { label: string; value: string; ratio: number }
   return null;
 }
 
-export default function PlanCard({ title, price, description, features, accent, locale, note }: PlanCardProps) {
+export default function PlanCard({ title, price, originalPrice, showOriginalPrice, description, features, accent, locale, note }: PlanCardProps) {
   const isFreePlan = price.startsWith('0 €/');
   const [amount, per] = price.split('/');
   const fr = locale === 'fr';
@@ -110,9 +114,18 @@ export default function PlanCard({ title, price, description, features, accent, 
       </div>
 
       <div className="mt-5">
-        <p className="m-0 flex items-baseline gap-1.5 text-ink">
-          <span className="font-display text-[2.4rem] leading-none font-bold tracking-[-.03em]">{amount}</span>
+        <p className="m-0 flex flex-wrap items-baseline gap-2 text-ink">
+          <span className="font-display text-[2.4rem] leading-none font-bold tracking-[-.03em]">
+            {amount}
+          </span>
+
           {per && <span className="text-[.9rem] text-mute">/{per}</span>}
+
+          {showOriginalPrice && originalPrice && (
+            <span className="text-[.95rem] text-mute line-through">
+              {originalPrice}
+            </span>
+          )}
         </p>
         {note && <p className="mt-1.5 mb-0 min-h-5 text-[.8rem] text-mute">{note}</p>}
       </div>
@@ -149,7 +162,7 @@ export default function PlanCard({ title, price, description, features, accent, 
         </ul>
       </div>
 
-      <div className="self-end pt-6">
+      <div className="grid gap-2 self-end pt-6">
         <a
           className={
             isFreePlan
@@ -160,6 +173,13 @@ export default function PlanCard({ title, price, description, features, accent, 
         >
           {isFreePlan ? 'Discord' : fr ? 'Indisponible pour le moment' : 'Not available yet'}
         </a>
+        <Link
+          href={fr ? '/comparatif' : '/en/compare'}
+          className="group/cmp inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-line-strong px-3 py-2 text-center text-[.85rem] font-medium text-soft no-underline transition-colors duration-200 hover:border-ink hover:text-ink"
+        >
+          {fr ? 'Comparer les offres' : 'Compare plans'}
+          <span aria-hidden="true" className="transition-transform duration-200 group-hover/cmp:translate-x-0.5">→</span>
+        </Link>
       </div>
     </article>
   );

@@ -1,58 +1,55 @@
-// Format d'un fichier content/comparisons/*.json (une comparaison par fichier, proposée via PR).
-export const CRITERIA_KEYS = ['performance', 'uptime', 'support', 'ease', 'value', 'features'] as const;
-export type CriterionKey = (typeof CRITERIA_KEYS)[number];
-
 export type Comparison = {
-    id: string; // nom du fichier, sans .json
+    id: string;
+    title: string;
+    author: string;
     provider: string;
-    author?: string;
-    date: string; // YYYY-MM-DD
-    ratings: Record<CriterionKey, number>;
-    comment?: string;
+    date: string;
+    verified: boolean;
+    content: string;
 };
 
-// Dépôt ciblé par le bouton « Proposer sur GitHub » (ouvre l'éditeur web, qui fork + crée la PR tout seul).
-export const COMPARISONS_REPO = 'consolex1/consolex1.com';
-export const COMPARISONS_BRANCH = 'main';
 export const COMPARISONS_DIR = 'content/comparisons';
 
-const LINK = /https?:\/\/|www\./i;
-const KEYS = ['provider', 'author', 'date', 'ratings', 'comment'];
-
-// Lève une erreur claire : elle fait échouer le build, donc la vérification de la PR.
-export function parseComparison(id: string, raw: unknown): Comparison {
-    const fail = (msg: string): never => {
-        throw new Error(`${COMPARISONS_DIR}/${id}.json : ${msg}`);
-    };
-    if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return fail('objet JSON attendu');
-    const o = raw as Record<string, unknown>;
-
-    for (const k of Object.keys(o)) if (!KEYS.includes(k)) fail(`champ inconnu « ${k} »`);
-
-    const text = (k: string, max: number, required: boolean) => {
-        const v = o[k];
-        if (v === undefined && !required) return undefined;
-        if (typeof v !== 'string' || !v.trim() || v.length > max) return fail(`« ${k} » doit être un texte de 1 à ${max} caractères`);
-        if (LINK.test(v)) return fail(`« ${k} » ne doit pas contenir de lien`);
-        return v.trim();
+/**
+ * Format d'un témoignage .txt : métadonnées simples, séparateur ---, puis texte libre.
+ * Les témoignages sont ajoutés manuellement par l'équipe après vérification.
+ */
+export function parseComparison(id: string, raw: string): Comparison {
+    const fail = (message: string): never => {
+        throw new Error(`${COMPARISONS_DIR}/${id}.txt : ${message}`);
     };
 
-    const provider = text('provider', 70, true) as string;
-    const author = text('author', 40, false);
-    const comment = text('comment', 600, false);
+    const separator = raw.match(/^\s*---\s*$/m);
+    if (!separator || separator.index === undefined) return fail('séparateur --- manquant entre les informations et le témoignage');
 
-    const date = o.date;
-    if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) fail('« date » doit être au format AAAA-MM-JJ');
+    const metadataText = raw.slice(0, separator.index);
+    const content = raw.slice(separator.index + separator[0].length).trim();
+    const metadata: Record<string, string> = {};
 
-    const r = o.ratings as Record<string, unknown> | undefined;
-    if (typeof r !== 'object' || r === null) return fail('« ratings » manquant');
-    for (const k of Object.keys(r)) if (!(CRITERIA_KEYS as readonly string[]).includes(k)) fail(`critère inconnu « ${k} »`);
-    const ratings = {} as Record<CriterionKey, number>;
-    for (const k of CRITERIA_KEYS) {
-        const n = r[k];
-        if (typeof n !== 'number' || !Number.isInteger(n) || n < 1 || n > 5) fail(`« ratings.${k} » doit être un entier de 1 à 5`);
-        ratings[k] = n as number;
+    for (const line of metadataText.split(/\r?\n/)) {
+        if (!line.trim()) continue;
+        const match = line.match(/^([A-Za-z]+)\s*:\s*(.*)$/);
+        if (!match) return fail(`métadonnée invalide : « ${line} »`);
+        const [, key, value] = match;
+        if (!['Title', 'Author', 'Provider', 'Date', 'Verified'].includes(key)) return fail(`métadonnée inconnue « ${key} »`);
+        metadata[key] = value.trim();
     }
 
-    return { id, provider, author, date: date as string, ratings, comment };
+    for (const key of ['Title', 'Author', 'Provider', 'Date', 'Verified']) {
+        if (!metadata[key]) return fail(`métadonnée « ${key} » manquante`);
+    }
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(metadata.Date) || Number.isNaN(Date.parse(metadata.Date))) return fail('« Date » doit être au format AAAA-MM-JJ');
+    if (!['true', 'false'].includes(metadata.Verified.toLowerCase())) return fail('« Verified » doit être true ou false');
+    if (!content) return fail('le texte du témoignage est vide');
+
+    return {
+        id,
+        title: metadata.Title,
+        author: metadata.Author,
+        provider: metadata.Provider,
+        date: metadata.Date,
+        verified: metadata.Verified.toLowerCase() === 'true',
+        content,
+    };
 }

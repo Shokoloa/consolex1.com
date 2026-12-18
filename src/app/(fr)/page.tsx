@@ -219,7 +219,7 @@ export default function Home() {
   return (
     <>
       <FaqJsonLd faqs={faqs} />
-      <section className="my-[clamp(3rem,7vw,5rem)] mt-8! sm:mt-10! [.hero~main_&]:mt-2! **:data-[reveal=header]:animate-rise [.hero~main_&_h1]:text-[clamp(1.35rem,2.4vw,1.85rem)] [.hero~main_&_h1]:max-w-[34ch]" data-intro>
+      {/*<section className="my-[clamp(3rem,7vw,5rem)] mt-8! sm:mt-10! [.hero~main_&]:mt-2! **:data-[reveal=header]:animate-rise [.hero~main_&_h1]:text-[clamp(1.35rem,2.4vw,1.85rem)] [.hero~main_&_h1]:max-w-[34ch]" data-intro>
         <div className="mb-8 max-w-176 sm:mb-10 [&_h1]:text-[clamp(1.9rem,5.2vw,3.1rem)] [&_h1]:leading-[1.08] [&_h1]:tracking-[-.03em] [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem] **:data-cta:mt-2" data-reveal="header">
           <span className="mb-4 inline-flex items-center gap-2 font-mono text-[.72rem] font-medium uppercase tracking-[.08em] text-mute before:size-[.4rem] before:bg-accent">Paris - Equinix PA5</span>
           <h1>Hébergement gratuit en France pour Node.js, Python et bots Discord.</h1>
@@ -227,7 +227,7 @@ export default function Home() {
             consolex1 est un hébergeur français gratuit pour Node.js, Python, bots Discord et petites applications web. Son offre à 0 € ne demande pas de carte bancaire et comprend 256 Mo de RAM et 512 Mo de stockage ; les services tournent sur des serveurs à Paris chez Equinix PA5 et se gèrent avec le panel Pterodactyl.
           </p>
         </div>
-      </section>
+      </section>*/}
 
       <Stats locale="fr" />
 
@@ -252,9 +252,9 @@ export default function Home() {
           <h2>FAQ</h2>
           <p>Réponses pratiques pour démarrer et comprendre les limites de l’offre.</p>
         </div>
-        <div className="grid max-w-208 gap-2">
+        <div className="grid gap-2 lg:grid-cols-2 lg:items-start">
           {faqs.map((item) => (
-            <article key={item.question} className="relative overflow-hidden rounded-xl border border-line bg-panel px-5 py-4 transition-colors duration-200 hover:border-line-strong sm:px-6 in-[.js]:p-0 [&>h3]:m-0 [&>h3]:text-base [&>h3]:font-semibold [&>h3>button]:block [&>h3>button]:w-full [&>h3>button]:border-0 [&>h3>button]:bg-transparent [&>h3>button]:p-0 [&>h3>button]:text-left [&>h3>button]:[font:inherit] [&>h3>button]:[color:inherit] [&>h3>button]:cursor-pointer [&>p]:m-0 [&>p]:text-[.95rem] [&>p]:leading-[1.65] [&>p]:text-soft [.js_&>h3>button]:flex [.js_&>h3>button]:min-h-13 [.js_&>h3>button]:items-center [.js_&>h3>button]:justify-between [.js_&>h3>button]:gap-4 [.js_&>h3>button]:px-5 [.js_&>h3>button]:py-3 [.js_&>h3>button]:select-none [.js_&>h3>button]:after:content-['+'] [.js_&>h3>button]:after:shrink-0 [.js_&>h3>button]:after:font-mono [.js_&>h3>button]:after:text-[1.4rem] [.js_&>h3>button]:after:leading-none [.js_&>h3>button]:after:text-mute [.js_&>h3>button]:after:transition-[rotate,color] [.js_&>h3>button]:after:duration-200 [.js_&>h3>button]:hover:after:text-ink [.js_&>h3>button]:sm:px-6 [.js_&[data-open]>h3>button]:after:rotate-45 [.js_&[data-open]>h3>button]:after:text-accent [.js_&>p]:max-h-0 [.js_&>p]:overflow-hidden [.js_&>p]:opacity-0 [.js_&>p]:invisible [.js_&>p]:px-5 [.js_&>p]:py-0 [.js_&>p]:[transition-property:max-height,opacity,padding-bottom,visibility] [.js_&>p]:duration-[.35s,.25s,.35s,0s] [.js_&>p]:delay-[0s,0s,0s,.35s] [.js_&>p]:sm:px-6 [.js_&[data-open]>p]:opacity-100 [.js_&[data-open]>p]:visible [.js_&[data-open]>p]:pb-5 [.js_&[data-open]>p]:delay-[0s]" data-reveal data-faq>
+            <article key={item.question} className="relative overflow-hidden rounded-xl border border-line bg-panel px-5 py-4 transition-colors duration-200 hover:border-line-strong sm:px-6 in-[.js]:p-0 [&>h3]:m-0 [&>h3]:text-base [&>h3]:font-semibold [&>h3>button]:block [&>h3>button]:w-full [&>h3>button]:border-0 [&>h3>button]:bg-transparent [&>h3>button]:p-0 [&>h3>button]:text-left [&>h3>button]:[font:inherit] [&>h3>button]:text-inherit [&>h3>button]:cursor-pointer [&>p]:m-0 [&>p]:text-[.95rem] [&>p]:leading-[1.65] [&>p]:text-soft [.js_&>h3>button]:flex [.js_&>h3>button]:min-h-13 [.js_&>h3>button]:items-center [.js_&>h3>button]:justify-between [.js_&>h3>button]:gap-4 [.js_&>h3>button]:px-5 [.js_&>h3>button]:py-3 [.js_&>h3>button]:select-none [.js_&>h3>button]:after:content-['+'] [.js_&>h3>button]:after:shrink-0 [.js_&>h3>button]:after:font-mono [.js_&>h3>button]:after:text-[1.4rem] [.js_&>h3>button]:after:leading-none [.js_&>h3>button]:after:text-mute [.js_&>h3>button]:after:transition-[rotate,color] [.js_&>h3>button]:after:duration-200 [.js_&>h3>button]:hover:after:text-ink [.js_&>h3>button]:sm:px-6 [.js_&[data-open]>h3>button]:after:rotate-45 [.js_&[data-open]>h3>button]:after:text-accent [.js_&>p]:max-h-0 [.js_&>p]:overflow-hidden [.js_&>p]:opacity-0 [.js_&>p]:invisible [.js_&>p]:px-5 [.js_&>p]:py-0 [.js_&>p]:[transition-property:max-height,opacity,padding-bottom,visibility] [.js_&>p]:duration-[.35s,.25s,.35s,0s] [.js_&>p]:delay-[0s,0s,0s,.35s] [.js_&>p]:sm:px-6 [.js_&[data-open]>p]:opacity-100 [.js_&[data-open]>p]:visible [.js_&[data-open]>p]:pb-5 [.js_&[data-open]>p]:delay-[0s]" data-reveal data-faq>
               <h3><button type="button">{item.question}</button></h3>
               <p>{item.answer}</p>
             </article>

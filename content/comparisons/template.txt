@@ -1,0 +1,12 @@
+Title: Mon passage de [ancien hébergeur] à consolex1
+Author: Pseudo du client
+Provider: Ancien hébergeur
+Date: 2026-12-16
+Verified: true
+---
+
+Rédigez ici le témoignage complet du client.
+
+Vous pouvez écrire autant de paragraphes que nécessaire et aborder librement les points qui comptent pour votre usage : performances, disponibilité, support, prix, facilité d'utilisation, fonctionnalités, migration, etc.
+
+Le témoignage doit raconter une expérience réelle et peut présenter aussi bien les avantages que les inconvénients de chaque hébergeur.
