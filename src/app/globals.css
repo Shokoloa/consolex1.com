@@ -330,6 +330,42 @@
     text-size-adjust: 100%;
   }
 
+  /* Scrollbar personnalisée (suit le thème sombre/clair) */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--c-line-strong) transparent;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--c-page);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--c-line-strong);
+    border: 2px solid var(--c-page);
+    border-radius: 999px;
+    transition: background-color 0.2s;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--c-brand);
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background: var(--c-accent);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
   img,
   svg {
     display: block;

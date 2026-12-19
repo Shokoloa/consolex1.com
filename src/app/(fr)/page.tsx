@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { withSocial } from '@/lib/social';
 import Link from 'next/link';
 import Section from '@/components/Section';
-import PlanCard from '@/components/PlanCard';
 import PlanAdvisor from '@/components/PlanAdvisor';
 import Stats from '@/components/Stats';
 import PlansGrid from '@/components/PlansGrid';
@@ -219,7 +218,7 @@ export default function Home() {
   return (
     <>
       <FaqJsonLd faqs={faqs} />
-      {/*<section className="my-[clamp(3rem,7vw,5rem)] mt-8! sm:mt-10! [.hero~main_&]:mt-2! **:data-[reveal=header]:animate-rise [.hero~main_&_h1]:text-[clamp(1.35rem,2.4vw,1.85rem)] [.hero~main_&_h1]:max-w-[34ch]" data-intro>
+      <section className="my-[clamp(3rem,7vw,5rem)] mt-8! sm:mt-10! [.hero~main_&]:mt-2! **:data-[reveal=header]:animate-rise [.hero~main_&_h1]:text-[clamp(1.35rem,2.4vw,1.85rem)] [.hero~main_&_h1]:max-w-[34ch]" data-intro>
         <div className="mb-8 max-w-176 sm:mb-10 [&_h1]:text-[clamp(1.9rem,5.2vw,3.1rem)] [&_h1]:leading-[1.08] [&_h1]:tracking-[-.03em] [&_h2]:text-[clamp(1.5rem,3.4vw,2.1rem)] [&_p]:mt-4 [&_p]:mb-0 [&_p]:max-w-160 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-soft sm:[&_p]:text-[1.05rem] **:data-cta:mt-2" data-reveal="header">
           <span className="mb-4 inline-flex items-center gap-2 font-mono text-[.72rem] font-medium uppercase tracking-[.08em] text-mute before:size-[.4rem] before:bg-accent">Paris - Equinix PA5</span>
           <h1>Hébergement gratuit en France pour Node.js, Python et bots Discord.</h1>
@@ -227,7 +226,7 @@ export default function Home() {
             consolex1 est un hébergeur français gratuit pour Node.js, Python, bots Discord et petites applications web. Son offre à 0 € ne demande pas de carte bancaire et comprend 256 Mo de RAM et 512 Mo de stockage ; les services tournent sur des serveurs à Paris chez Equinix PA5 et se gèrent avec le panel Pterodactyl.
           </p>
         </div>
-      </section>*/}
+      </section>
 
       <Stats locale="fr" />
 

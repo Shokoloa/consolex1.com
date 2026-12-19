@@ -83,10 +83,10 @@ export const TEAM: TeamMember[] = [
         name: 'MR.YAGAMI60',
         url: undefined,
         role: { fr: 'Équipe de support', en: 'Support Team' },
-        speciality: { fr: 'Développeur Python, équipe « Staff & Support » chez Consolex1', en: 'Python programmer, Staff & Support at Consolex1' },
+        speciality: { fr: 'Développeur Python, équipe « Staff & Support » chez consolex1', en: 'Python programmer, Staff & Support at consolex1' },
         bio: {
-            fr: 'Membre de l\'équipe et du support chez Consolex, doté de solides compétences en Python, d\'une expérience pratique dans l\'hébergement de bots Discord et de jeux, ainsi que de connaissances en développement frontend (HTML, CSS et JavaScript) - avec pour priorité d\'aider les utilisateurs de manière rapide et efficace.',
-            en: 'Staff and support member at Consolex with strong Python skills, practical knowledge in hosting Discord bots and games, and some frontend experience alongside HTML, CSS, and JavaScript-focused on helping users quickly and effectively.',
+            fr: 'Membre de l\'équipe et du support chez consolex1, doté de solides compétences en Python, d\'une expérience pratique dans l\'hébergement de bots Discord et de jeux, ainsi que de connaissances en développement frontend (HTML, CSS et JavaScript) - avec pour priorité d\'aider les utilisateurs de manière rapide et efficace.',
+            en: 'Staff and support member at consolex1 with strong Python skills, practical knowledge in hosting Discord bots and games, and some frontend experience alongside HTML, CSS, and JavaScript-focused on helping users quickly and effectively.',
         },
     },
     {
@@ -95,7 +95,7 @@ export const TEAM: TeamMember[] = [
         name: 'Mélodixxx.6',
         url: undefined,
         role: { fr: 'Équipe de modération', en: 'Moderation Team' },
-        speciality: { fr: 'Équipe « Modération » chez Consolex1', en: 'Moderation at Consolex1' },
+        speciality: { fr: 'Équipe « Modération » chez consolex1', en: 'Moderation at consolex1' },
         bio: {
             fr: 'Modératrice Discord depuis décembre 2026. Fondatrice de serveur Discord depuis juin 2024',
             en: 'Discord moderator since December 2026. Discord server founder since June 2024.',
@@ -109,8 +109,8 @@ export const TEAM: TeamMember[] = [
         role: { fr: 'Équipe de support', en: 'Support Team' },
         speciality: { fr: 'Développement de bots discord et de site internet', en: 'Development of Discord bots and websites' },
         bio: {
-            fr: 'Je fait parti de l\'équipe de Consolex en tant que Support Junior. Mon rôle consiste de vous accompagnez dans l\'utilisation de vos services, répondre à vos question et de vous aidez lorsque vous rencontré des difficultés. Je suis une personne patient et à l\'écoute.',
-            en: 'I am part of the Consolex team as a Junior Support Specialist. My role is to assist you in using your services, answer your questions, and provide help whenever you encounter any difficulties. I am a patient person who truly listens.',
+            fr: 'Je fait parti de l\'équipe de consolex1 en tant que Support Junior. Mon rôle consiste de vous accompagnez dans l\'utilisation de vos services, répondre à vos question et de vous aidez lorsque vous rencontré des difficultés. Je suis une personne patient et à l\'écoute.',
+            en: 'I am part of the consolex1 team as a Junior Support Specialist. My role is to assist you in using your services, answer your questions, and provide help whenever you encounter any difficulties. I am a patient person who truly listens.',
         },
     },
 ];
