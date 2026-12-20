@@ -81,7 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="preconnect" href="https://status.consolex1.com" />
-        <link rel="preconnect" href="https://consolex1-web-api.consolex1.com" />
+        <link rel="preconnect" href="https://pterobot.consolex1.com" />
         <link rel="dns-prefetch" href="https://traffictrade.fr" />
         <script id="discord:component-embed" type="application/json" dangerouslySetInnerHTML={{ __html: discordJson }}></script>
       </head>
