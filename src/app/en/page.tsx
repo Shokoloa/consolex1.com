@@ -54,14 +54,16 @@ export const metadata: Metadata = withSocial('/en', {
 const features = [
   {
     title: 'France-based server',
-    description:
-      'Hosted in Paris, France, at the Equinix PA5 datacenter. A Paris location can reduce network distance for nearby users; actual latency depends on the route.',
+    description: 'Hosted in Paris, France, at the Equinix PA5 datacenter. A Paris location can reduce network distance for nearby users; actual latency depends on the route.',
   },
   {
     title: 'Accessible Pterodactyl panel',
-    description:
-      'A clear management interface for services: SFTP access, live console, and restart in a few clicks.',
+    description: 'A clear management interface for services: SFTP access, live console, and restart in a few clicks.',
   },
+  {
+    title: 'Free HTTPS subdomain',
+    description: "Each server can be assigned a subdomain in the format subdomain.consolex1.com, with free HTTPS, for hosting a website or an API.",
+  }
 ];
 
 const plans = [

@@ -55,13 +55,15 @@ export const metadata: Metadata = withSocial('/', {
 const features = [
   {
     title: 'Serveur basé en France',
-    description:
-      "Hébergé à Paris, en France, dans le datacenter Equinix PA5. Cette localisation peut réduire la distance réseau pour les utilisateurs proches ; la latence réelle dépend du routage.",
+    description: "Hébergé à Paris, en France, dans le datacenter Equinix PA5. Cette localisation peut réduire la distance réseau pour les utilisateurs proches ; la latence réelle dépend du routage.",
   },
   {
     title: 'Panneau Pterodactyl accessible',
-    description:
-      "Interface claire pour gérer vos services : accès SFTP, console en temps réel et redémarrage en quelques clics.",
+    description: "Interface claire pour gérer vos services : accès SFTP, console en temps réel et redémarrage en quelques clics.",
+  },
+  {
+    title: 'Sous-domaine HTTPS gratuit',
+    description: "Chaque serveur peut recevoir un sous-domaine au format sousdomaine.consolex1.com, avec HTTPS gratuit, pour publier un site ou une API.",
   }
 ];
 

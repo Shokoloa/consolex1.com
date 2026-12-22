@@ -243,6 +243,23 @@ const guides: Record<Locale, Guide[]> = {
         { question: 'Can I switch libraries later?', answer: 'A rewrite is usually required because the libraries use different languages and APIs. Keep bot logic and configuration organized to make changes easier.' },
       ],
     },
+    {
+      slug: 'create-free-https-subdomain',
+      title: 'How to Create a Free HTTPS Subdomain',
+      description: 'Add a free HTTPS subdomain in the form yourserver.consolex1.com to a consolex1 server and check that it works.',
+      lead: 'Each consolex1 server can receive a subdomain in the form yourname.consolex1.com, served over HTTPS at no cost. It lets you publish a website or an API running on your server.',
+      sections: [
+        { heading: '1. Make sure your app is running', body: 'The app must be started and listening on the port assigned to your server in the Pterodactyl panel. Check the console for errors before you continue.' },
+        { heading: '2. Open the Network tab', body: 'Log in to panel.consolex1.com, open your server and go to the Network tab. The subdomain option is available there.' },
+        { heading: '3. Choose a name', body: 'Pick a name made of letters, digits and hyphens. It must be free, because each subdomain is unique on consolex1.com.' },
+        { heading: '4. Test the address', body: 'Once the subdomain is created, open https://yourname.consolex1.com in your browser. The HTTPS certificate is provided automatically. If the page does not load right away, wait a few minutes and try again.' },
+      ],
+      faqs: [
+        { question: 'Is the subdomain really free?', answer: 'Yes. The subdomain and its HTTPS certificate are included with consolex1 servers at no extra cost.' },
+        { question: 'What happens if I delete my server?', answer: 'The subdomain is deleted along with the server, so it can be created again afterwards.' },
+        { question: 'Why does my site not open?', answer: 'Check that your app is running and listening on the port assigned to your server. Then check the console in Pterodactyl for errors.' },
+      ],
+    },
   ],
   fr: [
     {
@@ -521,6 +538,23 @@ const guides: Record<Locale, Guide[]> = {
         { question: 'Dois-je supprimer node_modules pour corriger npm install ?', answer: 'Pas systématiquement. Commencez par lire la première erreur, vérifier Node.js et le lockfile. Une réinstallation propre peut aider dans certains cas, mais ne corrige pas une incompatibilité de dépendance.' },
         { question: 'Comment savoir si le manque de RAM provoque les redémarrages ?', answer: 'Comparez les événements de redémarrage avec les graphiques mémoire et les messages du panel. Si la mémoire atteint la limite juste avant l’arrêt, réduisez la consommation ou choisissez une offre adaptée.' },
         { question: 'Le problème vient-il forcément de Pterodactyl ?', answer: 'Non. Un panel inaccessible peut signaler un incident réseau ou d’infrastructure, mais un bot qui plante provient souvent de sa configuration, de son code ou de ses dépendances.' },
+      ],
+    },
+    {
+      slug: 'creer-sous-domaine-https-gratuit',
+      title: 'Comment créer un sous-domaine HTTPS gratuit',
+      description: 'Ajoutez à votre serveur consolex1 un sous-domaine HTTPS gratuit au format sousdomaine.consolex1.com et vérifiez qu’il fonctionne.',
+      lead: 'Chaque serveur consolex1 peut recevoir un sous-domaine au format sousdomaine.consolex1.com, servi en HTTPS sans frais. Il permet de publier un site ou une API qui tourne sur votre serveur.',
+      sections: [
+        { heading: '1. Vérifier que votre application tourne', body: 'L’application doit être démarrée et écouter sur le port attribué à votre serveur dans le panel Pterodactyl. Vérifiez la console pour détecter les erreurs avant de continuer.' },
+        { heading: '2. Ouvrir l’onglet Network', body: 'Connectez-vous à panel.consolex1.com, ouvrez votre serveur puis l’onglet Network. L’option de sous-domaine s’y trouve.' },
+        { heading: '3. Choisir un nom', body: 'Choisissez un nom composé de lettres, de chiffres et de tirets. Il doit être libre, car chaque sous-domaine est unique sur consolex1.com.' },
+        { heading: '4. Tester l’adresse', body: 'Une fois le sous-domaine créé, ouvrez https://sousdomaine.consolex1.com dans votre navigateur. Le certificat HTTPS est fourni automatiquement. Si la page ne s’affiche pas tout de suite, patientez quelques minutes puis réessayez.' },
+      ],
+      faqs: [
+        { question: 'Le sous-domaine est-il vraiment gratuit ?', answer: 'Oui. Le sous-domaine et son certificat HTTPS sont inclus avec les serveurs consolex1, sans frais supplémentaires.' },
+        { question: 'Que se passe-t-il si je supprime mon serveur ?', answer: 'Le sous-domaine est supprimé avec le serveur. Vous pourrez le recréer ensuite.' },
+        { question: 'Pourquoi mon site ne s’ouvre pas ?', answer: 'Vérifiez que votre application tourne et écoute sur le port attribué à votre serveur, puis consultez la console Pterodactyl pour repérer les erreurs.' },
       ],
     },
   ],

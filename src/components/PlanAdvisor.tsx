@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { formatSize, PLANS, recommend } from '@/lib/plans';
 import { PlanIcon } from './PlanCard';
 
@@ -114,13 +114,24 @@ export default function PlanAdvisor({ locale }: { locale: Locale }) {
     const done = step >= t.questions.length;
     const plan = done ? recommend(answers) : null;
     const question = !done ? t.questions[step] : null;
+    const sectionRef = useRef<HTMLElement>(null);
+    const mounted = useRef(false);
+
+    useEffect(() => {
+        if (!mounted.current) {
+            mounted.current = true;
+            return;
+        }
+        const el = sectionRef.current;
+        if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, [step, done]);
 
     const answer = (i: number) => setAnswers((a) => [...a, i]);
     const back = () => setAnswers((a) => a.slice(0, -1));
     const restart = () => setAnswers([]);
 
     return (
-        <section className="my-[clamp(3rem,7vw,5rem)]" aria-labelledby="advisor-title">
+        <section ref={sectionRef} className="my-[clamp(3rem,7vw,5rem)] scroll-mt-4" aria-labelledby="advisor-title">
             <div className="rounded-2xl border border-line bg-panel p-5 sm:p-8">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="max-w-160">
@@ -141,7 +152,7 @@ export default function PlanAdvisor({ locale }: { locale: Locale }) {
                     )}
                 </div>
 
-                <div className="mt-7" aria-live="polite">
+                <div className="mt-7 min-h-88 sm:min-h-72" aria-live="polite">
                     {question && (
                         <div key={step} className="animate-rise">
                             <div className="flex items-center justify-between gap-3">
