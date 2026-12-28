@@ -39,6 +39,9 @@ export default function CGUPage() {
         <p>Une consommation soutenue ou excessive de CPU, de RAM, d’entrées/sorties disque ou de bande passante réseau affectant négativement la stabilité, les performances ou la disponibilité du service peut entraîner une suspension du serveur.</p>
         <p>Une suspension peut intervenir lorsque cela est nécessaire pour protéger l’infrastructure ou les autres utilisateurs. Vous pouvez contester cette suspension en ouvrant un ticket sur <a href="https://discord.consolex1.com">Discord</a> ou en envoyant un e-mail à <a href="mailto:contact@consolex1.com">contact@consolex1.com</a>. Nous vous conseillons de privilégier Discord pour une assistance plus rapide.</p>
 
+        <h2>Communications par e-mail</h2>
+        <p>Nous pouvons envoyer des e-mails de newsletter lorsqu’un changement important intervient ou pour prévenir d’une maintenance. Ces e-mails ne constituent pas du spam et ne servent pas à du marketing promotionnel.</p>
+
         <h2>Usages interdits</h2>
         <p>Il est formellement interdit d’héberger ou d’exécuter des services de minage de cryptomonnaie.</p>
         <p>Les applications enfreignant un quelconque contrat ou ToS externe, comme l’utilisation de selfbots Discord ou d’autres automatismes interdits, sont proscrites.</p>

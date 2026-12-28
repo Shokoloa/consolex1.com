@@ -35,6 +35,9 @@ export default function EnPrivacyPolicyPage() {
         <p>We commit not to sell, rent, or monetize users’ personal data.</p>
         <p>Collected information is used only to operate the service and maintain security.</p>
 
+        <h2>Service email communications</h2>
+        <p>If an email address is provided to consolex1, it may be used to send important service changes or advance notice of maintenance. These communications are not spam and are not promotional marketing.</p>
+
         <h2>Cookies and tracking</h2>
         <p>The site may use cookies to improve experience and remember browsing preferences.</p>
         <p>Cookies are not used for profiling or selling personal information.</p>

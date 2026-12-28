@@ -39,6 +39,9 @@ export default function EnTermsPage() {
         <p>Sustained or excessive consumption of CPU, RAM, disk I/O or network bandwidth that negatively affects the stability, performance or availability of the service may result in server suspension.</p>
         <p>Suspension may occur when necessary to protect the infrastructure or other users. You can contest this suspension by opening a ticket on <a href="https://discord.consolex1.com">Discord</a> or sending an email to <a href="mailto:contact@consolex1.com">contact@consolex1.com</a>. Please favor Discord for faster support.</p>
 
+        <h2>Email communications</h2>
+        <p>We may send service emails when an important change occurs or to provide advance notice of maintenance. These emails are not spam and are not used for promotional marketing.</p>
+
         <h2>Prohibited content</h2>
         <p>Cryptocurrency mining services are expressly forbidden.</p>
         <p>Applications violating an external contract or ToS, including Discord selfbots and other disallowed automations, are prohibited.</p>

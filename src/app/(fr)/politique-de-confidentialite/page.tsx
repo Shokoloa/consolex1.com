@@ -35,10 +35,13 @@ export default function PrivacyPolicyPage() {
         <p>Nous nous engageons à ne pas vendre, louer ou monétiser les données personnelles des utilisateurs.</p>
         <p>Les informations recueillies servent uniquement à assurer le fonctionnement du service et sa sécurité.</p>
 
+        <h2>Communications de service par e-mail</h2>
+        <p>Si une adresse e-mail est communiquée à consolex1, elle peut être utilisée pour annoncer des changements importants du service ou prévenir à l’avance d’une maintenance. Ces communications ne constituent pas du spam et ne sont pas des e-mails promotionnels.</p>
+
         <h2>Cookies et suivi</h2>
         <p>Le site peut utiliser des cookies pour améliorer l’expérience et mémoriser des préférences de navigation.</p>
         <p>Ces cookies ne sont pas utilisés pour profiler ou revendre des informations personnelles.</p>
-        <p>Nous utilisons Google Analytics uniquement avec votre consentement via le bandeau de cookies ; vous pouvez choisir d'anonymiser votre adresse IP.</p>
+        <p>Nous utilisons Google Analytics uniquement avec votre consentement via le bandeau de cookies ; vous pouvez choisir d’anonymiser votre adresse IP.</p>
 
         <h2>Sécurité et audits</h2>
         <p>Des vérifications sont menées par l’administration ainsi que par des scripts automatisés pour contrôler les services hébergés.</p>
