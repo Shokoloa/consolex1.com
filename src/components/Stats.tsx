@@ -62,7 +62,7 @@ export default function Stats({ locale }: { locale: 'fr' | 'en' }) {
     <section ref={ref} className="my-[clamp(3rem,7vw,5rem)]" aria-label={t.eyebrow}>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[.72rem] tracking-[.08em] text-mute uppercase">
         <span className="inline-flex items-center gap-2 before:size-[.4rem] before:bg-accent">{t.eyebrow}</span>
-        {ready && !failed ? (
+        {ready && stats ? (
           <span className="inline-flex items-center gap-2 normal-case tracking-normal">
             <span aria-hidden="true" className="size-1.5 animate-pulse-dot rounded-full bg-ok text-ok shadow-[0_0_0_0_currentColor]" />
             {t.live}
