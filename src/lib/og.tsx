@@ -12,8 +12,8 @@ const clip = (text: string, max: number) => (text.length > max ? `${text.slice(0
 // Image de partage 1200×630 : générée au build, une par page
 export async function renderOg({ title, description, kicker }: { title: string; description: string; kicker: string }) {
     const [display, body] = await Promise.all([
-        readFont('@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2'),
-        readFont('@fontsource/instrument-sans/files/instrument-sans-latin-500-normal.woff2'),
+        readFont('@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff'),
+        readFont('@fontsource/instrument-sans/files/instrument-sans-latin-500-normal.woff'),
     ]);
     const heading = clean(title);
     const size = heading.length > 70 ? 54 : heading.length > 46 ? 64 : 76;
