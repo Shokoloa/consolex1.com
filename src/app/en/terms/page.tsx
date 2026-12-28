@@ -34,6 +34,11 @@ export default function EnTermsPage() {
         <p>The service is intended for personal projects, bots, websites and applications compatible with Pterodactyl.</p>
         <p>Use is strictly prohibited for illegal activities, spam, malware, or circumvention of protections.</p>
 
+        <h2>Resource usage</h2>
+        <p>Resource allocations represent maximum technical limits. Free plans are intended for reasonable, non-intensive workloads on shared infrastructure.</p>
+        <p>Sustained or excessive consumption of CPU, RAM, disk I/O or network bandwidth that negatively affects the stability, performance or availability of the service may result in server suspension.</p>
+        <p>Suspension may occur when necessary to protect the infrastructure or other users. You can contest this suspension by opening a ticket on <a href="https://discord.consolex1.com">Discord</a> or sending an email to <a href="mailto:contact@consolex1.com">contact@consolex1.com</a>. Please favor Discord for faster support.</p>
+
         <h2>Prohibited content</h2>
         <p>Cryptocurrency mining services are expressly forbidden.</p>
         <p>Applications violating an external contract or ToS, including Discord selfbots and other disallowed automations, are prohibited.</p>
