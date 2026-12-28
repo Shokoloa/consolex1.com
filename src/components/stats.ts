@@ -4,15 +4,39 @@ import { useEffect, useState } from 'react';
 // Elle doit autoriser le CORS pour https://consolex1.com (et http://localhost:3000 en développement).
 export const STATS_URL = 'https://pterobot.consolex1.com';
 const TTL = 60_000;
+const REFRESH_INTERVAL = 120_000;
+const STORAGE_KEY = 'consolex1_stats_cache';
 
 export type Stats = { serverCount: number; userCount: number; eggCount: number };
-export type StatsData = { stats: Stats | null; ready: boolean; failed: boolean };
+export type StatsData = { stats: Stats | null; ready: boolean; failed: boolean; updatedAt: number | null; };
 
-const initial: StatsData = { stats: null, ready: false, failed: false };
+const initial: StatsData = { stats: null, ready: false, failed: false, updatedAt: null, };
 
 let cached: { at: number; promise: Promise<StatsData> } | null = null;
 
 const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+
+function getLocalCache(): StatsData {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return initial;
+
+    const parsed = JSON.parse(raw);
+    const serverCount = num(parsed?.stats?.serverCount);
+    const userCount = num(parsed?.stats?.userCount);
+    const eggCount = num(parsed?.stats?.eggCount);
+    if (serverCount === null || userCount === null || eggCount === null) return initial;
+
+    return { stats: { serverCount, userCount, eggCount }, ready: true, failed: false, updatedAt: num(parsed.updatedAt) };
+  } catch {
+    return initial;
+  }
+}
+
+function saveLocalCache(data: StatsData) {
+  if (!data.stats) return;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ stats: data.stats, updatedAt: data.updatedAt, })); } catch { }
+}
 
 async function request(): Promise<StatsData> {
   const controller = new AbortController();
@@ -25,9 +49,12 @@ async function request(): Promise<StatsData> {
     const userCount = num(json?.userCount);
     const eggCount = num(json?.eggCount);
     if (serverCount === null || userCount === null || eggCount === null) throw new Error('payload');
-    return { stats: { serverCount, userCount, eggCount }, ready: true, failed: false };
+    const result: StatsData = { stats: { serverCount, userCount, eggCount }, ready: true, failed: false, updatedAt: Date.now() };
+    saveLocalCache(result);
+    return result;
   } catch {
-    return { stats: null, ready: true, failed: true };
+    const local = getLocalCache();
+    return { ...local, ready: true, failed: true };
   } finally {
     window.clearTimeout(timer);
   }
