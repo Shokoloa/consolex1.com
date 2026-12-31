@@ -15,7 +15,7 @@ export const metadata: Metadata = withSocial('/en/privacy-policy', {
     title: 'consolex1 privacy policy',
     description: 'Privacy policy for consolex1, describing data handling and user privacy protections.',
     url: 'https://consolex1.com/en/privacy-policy',
-    images: ['/avatar.png'],
+    images: ['/logo.webp'],
   },
 } as Metadata);
 

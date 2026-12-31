@@ -15,7 +15,7 @@ export const metadata: Metadata = withSocial('/cgu', {
     title: 'CGU consolex1',
     description: 'Conditions générales d’utilisation de consolex1, décrivant les droits, obligations et engagements du service.',
     url: 'https://consolex1.com/cgu',
-    images: ['/avatar.png'],
+    images: ['/logo.webp'],
   },
 } as Metadata);
 

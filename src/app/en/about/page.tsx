@@ -22,7 +22,7 @@ export const metadata: Metadata = withSocial('/en/about', {
     siteName: 'consolex1',
     type: 'website',
     locale: 'en_US',
-    images: ['/avatar.png'],
+    images: ['/logo.webp'],
   },
   robots: { index: true, follow: true },
 });

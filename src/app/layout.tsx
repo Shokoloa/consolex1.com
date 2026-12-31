@@ -36,7 +36,7 @@ const discordJson = `
         "accessory": {
           "type": 11,
           "media": {
-            "url": "https://consolex1.com/avatar.png"
+            "url": "https://consolex1.com/logo.webp"
           }
         }
       },

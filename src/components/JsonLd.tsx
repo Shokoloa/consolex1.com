@@ -6,7 +6,7 @@ const graph = {
             '@id': 'https://consolex1.com/#organization',
             name: 'consolex1',
             url: 'https://consolex1.com',
-            logo: 'https://consolex1.com/avatar.png',
+            logo: 'https://consolex1.com/logo.webp',
             description: 'Hébergeur français gratuit pour bots Discord, Node.js et Python, basé à Paris.',
             areaServed: 'FR',
             sameAs: ['https://fr.trustpilot.com/review/consolex1.com', 'https://github.com/console-x1', 'https://github.com/consolex1'],

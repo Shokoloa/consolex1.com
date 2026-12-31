@@ -42,13 +42,13 @@ export const metadata: Metadata = withSocial('/', {
     description: 'Un hébergeur français gratuit pour Node.js, Python et bots Discord, avec offre à 0 € et serveurs à Paris.',
     url: 'https://consolex1.com',
     siteName: 'consolex1',
-    images: ['/avatar.png'],
+    images: ['/logo.webp'],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Hébergement gratuit en France | consolex1',
     description: 'Hébergement gratuit Node.js, Python et Discord en France, sans carte bancaire.',
-    images: ['/avatar.png'],
+    images: ['/logo.webp'],
   },
 } as Metadata);
 

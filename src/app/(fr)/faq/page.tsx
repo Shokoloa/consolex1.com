@@ -18,7 +18,7 @@ export const metadata: Metadata = withSocial('/faq', {
     title: 'FAQ consolex1',
     description: "Réponses aux questions courantes sur l'offre, la localisation des serveurs et les limitations.",
     url: 'https://consolex1.com/faq',
-    images: ['/avatar.png'],
+    images: ['/logo.webp'],
   },
 } as Metadata);
 

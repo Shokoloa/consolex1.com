@@ -15,7 +15,7 @@ export const metadata: Metadata = withSocial('/en/terms', {
     title: 'consolex1 terms',
     description: 'consolex1 terms of use describing rights, obligations, and service commitments.',
     url: 'https://consolex1.com/en/terms',
-    images: ['/avatar.png'],
+    images: ['/logo.webp'],
   },
 } as Metadata);
 

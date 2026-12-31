@@ -28,9 +28,9 @@ export const metadata: Metadata = {
     'consolex1 propose un hébergement français pour bots Discord, APIs, sites web, applications Node.js et Python, avec infrastructure locale en France et panneau Pterodactyl.',
   metadataBase: new URL('https://consolex1.com'),
   icons: {
-    icon: '/avatar.png',
-    shortcut: '/avatar.png',
-    apple: '/avatar.png',
+    icon: '/logo.webp',
+    shortcut: '/logo.webp',
+    apple: '/logo.webp',
   },
   openGraph: {
     title: 'consolex1 | Hébergement français pour bots Discord, Node.js et Python',

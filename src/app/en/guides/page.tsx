@@ -21,12 +21,12 @@ export const metadata: Metadata = withSocial('/en/guides', {
     siteName: 'consolex1',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: '/avatar.png', width: 1200, height: 630, alt: 'consolex1 hosting guides' }],
+    images: [{ url: '/logo.webp', width: 1200, height: 630, alt: 'consolex1 hosting guides' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Hosting guides | consolex1',
-    images: ['/avatar.png'],
+    images: ['/logo.webp'],
   },
   robots: { index: true, follow: true },
 });

@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -215,7 +214,7 @@ export default function HeroTerminal({ locale }: { locale: Locale }) {
         ))}
       </div>
 
-      <div className="overflow-hidden transition-[height] duration-700 ease-in-out motion-reduce:transition-none" style={{ height: contentHeight !== null ? `${contentHeight}px` : 'auto' }}>
+      <div className="overflow-hidden [overflow-anchor:none] transition-[height] duration-700 ease-in-out motion-reduce:transition-none max-sm:transition-none" style={{ height: contentHeight !== null ? `${contentHeight}px` : 'auto' }}>
         <div ref={contentRef} className="px-4 pt-3 pb-5 leading-[1.7] sm:px-5">
           <div className="truncate text-[#8d8c87]">
             <span className="text-[#5aa9ff]">› </span>

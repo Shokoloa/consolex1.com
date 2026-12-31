@@ -76,7 +76,7 @@ export const metadata: Metadata = withSocial('/en/pricing', {
     title: 'consolex1 pricing',
     description: 'Compare consolex1 plans and choose the package for your project.',
     url: 'https://consolex1.com/en/pricing',
-    images: ['/avatar.png'],
+    images: ['/logo.webp'],
   },
 } as Metadata);
 

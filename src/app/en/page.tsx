@@ -41,13 +41,13 @@ export const metadata: Metadata = withSocial('/en', {
     description: 'A French free hosting provider for Node.js, Python and Discord bots, with a €0 plan and servers in Paris.',
     url: 'https://consolex1.com/en',
     siteName: 'consolex1',
-    images: ['/avatar.png'],
+    images: ['/logo.webp'],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free hosting in France | consolex1',
     description: 'Free Node.js, Python and Discord bot hosting in France, without a credit card.',
-    images: ['/avatar.png'],
+    images: ['/logo.webp'],
   },
 } as Metadata);
 

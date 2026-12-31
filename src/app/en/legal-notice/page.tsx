@@ -14,7 +14,7 @@ export const metadata: Metadata = withSocial('/en/legal-notice', {
     title: 'consolex1 legal notice',
     description: 'Legal information about consolex1, including publisher details and hosting terms.',
     url: 'https://consolex1.com/en/legal-notice',
-    images: ['/avatar.png'],
+    images: ['/logo.webp'],
   },
 } as Metadata);
 

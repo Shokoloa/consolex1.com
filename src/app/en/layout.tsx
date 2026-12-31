@@ -27,9 +27,9 @@ export const metadata: Metadata = {
     'consolex1 provides French hosting for Discord bots, APIs, websites, Node.js apps and Python services, with a France-based infrastructure and Pterodactyl panel.',
   metadataBase: new URL('https://consolex1.com'),
   icons: {
-    icon: '/avatar.png',
-    shortcut: '/avatar.png',
-    apple: '/avatar.png',
+    icon: '/logo.webp',
+    shortcut: '/logo.webp',
+    apple: '/logo.webp',
   },
   openGraph: {
     title: 'consolex1 | French hosting for Discord bots, Node.js, Python and web apps',

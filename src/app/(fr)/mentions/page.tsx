@@ -15,7 +15,7 @@ export const metadata: Metadata = withSocial('/mentions', {
     title: 'Mentions légales consolex1',
     description: 'Mentions légales de consolex1, expliquant l’éditeur, l’hébergement et le cadre juridique.',
     url: 'https://consolex1.com/mentions',
-    images: ['/avatar.png'],
+    images: ['/logo.webp'],
   },
 } as Metadata);
 
